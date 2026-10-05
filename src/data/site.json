@@ -17,7 +17,7 @@
       "n": "90x",
       "label": "HYDRA all-pairs shortest paths",
       "card": "hydra",
-      "cond": "vs Sao et al.'s 2.5D on ego-Facebook: 217.93 s vs 2.42 s, same cluster"
+      "cond": "vs my re-implementation of Sao et al.'s 2-D scheme on ego-Facebook: 217.93 s vs 2.42 s, same cluster"
     },
     {
       "n": "0.888",
@@ -26,10 +26,10 @@
       "cond": "thesis: 1024³ tensor, FP32, 14.20x on 16 V100 GPUs, two nodes"
     },
     {
-      "n": "3.17x",
+      "n": "3.12x",
       "label": "GPU vs 72 CPU threads",
       "card": "lcs-gpu",
-      "cond": "LCS of two 10⁸-char strings: CUDA 0.649 s vs OpenMP 2.029 s"
+      "cond": "LCS of two 10⁸-char strings: CUDA 0.649 s vs OpenMP 2.028 s"
     },
     {
       "n": "8.7e-15",
@@ -46,8 +46,8 @@
       "line": "All-pairs shortest paths on MPI + OpenMP + CUDA.",
       "bullets": [
         "Density-aware dispatch sends each 32x32 tile to GPU or CPU.",
-        "Beat 8 reimplemented published methods, up to 90x.",
-        "Bit-exact against the sequential reference; losses reported."
+        "Won 8 of 14 runs against 8 re-implemented methods, up to 90x.",
+        "Matches the sequential reference exactly; all 6 losses reported."
       ],
       "chips": [
         "MPI",
@@ -55,19 +55,19 @@
         "CUDA"
       ],
       "when": "DS295 Parallel Programming, grade A+",
-      "cond": "vs Sao et al.'s 2.5D on ego-Facebook: 217.93 s vs 2.42 s, same cluster.",
-      "proof": "https://github.com/Tathagata-Ghosh-Developer",
-      "proofLabel": "GitHub profile"
+      "cond": "vs my re-implementation of Sao et al.'s 2-D scheme on ego-Facebook: 217.93 s vs 2.42 s, same cluster.",
+      "proof": "https://github.com/Tathagata-Ghosh-Developer/hydra-apsp",
+      "proofLabel": "source code"
     },
     {
       "id": "lcs-gpu",
       "name": "LCS on GPU",
-      "size": "3.17x",
+      "size": "3.12x",
       "line": "Longest common substring of two 10⁸-character strings.",
       "bullets": [
         "No O(NM) table: suffix arrays by prefix doubling on the GPU.",
-        "CUDA 0.649 s vs best 72-thread OpenMP 2.029 s.",
-        "30 trials plus 5 warm-ups; 0.0029 s standard deviation."
+        "CUDA 0.649 s vs best 72-thread OpenMP 2.028 s.",
+        "30 trials plus 5 warm-ups; 95% CI ±0.0029 s."
       ],
       "chips": [
         "CUDA",
@@ -75,9 +75,9 @@
         "AVX2"
       ],
       "when": "DS295 assignment",
-      "cond": "CUDA prefix doubling 0.649 s vs the best OpenMP configuration 2.029 s (k-mer index + AVX2).",
-      "proof": "https://github.com/Tathagata-Ghosh-Developer",
-      "proofLabel": "GitHub profile"
+      "cond": "CUDA prefix doubling 0.649 s vs the best OpenMP configuration, 72 threads, 2.028 s (k-mer index + AVX2).",
+      "proof": "https://github.com/Tathagata-Ghosh-Developer/lcs-gpu",
+      "proofLabel": "source code"
     },
     {
       "id": "tensor-hadamard",
@@ -86,8 +86,8 @@
       "line": "Four backends for the product behind t-SVD.",
       "bullets": [
         "Serial, OpenMP, CUDA and hybrid CPU+GPU backends.",
-        "Up to 18.66x over serial; 3.71x CUDA on dense 4000x4000x12.",
-        "Validated across a 700-run scalability matrix."
+        "Up to 18.66x over serial (OpenMP); 3.71x CUDA end to end.",
+        "Measured across 488 timed runs."
       ],
       "chips": [
         "C++17 templates",
@@ -95,9 +95,9 @@
         "cuBLAS"
       ],
       "when": "DS285 Tensor Computations, grade A",
-      "cond": "Hybrid backend, 5000x5000x100 tensor, 64 threads, on a 36-core node with an RTX A5000.",
-      "proof": "https://github.com/Tathagata-Ghosh-Developer",
-      "proofLabel": "GitHub profile"
+      "cond": "OpenMP path, 99%-sparse 5000x5000x100 tensor, 64 threads, on a 36-core node with an RTX A5000.",
+      "proof": "https://github.com/Tathagata-Ghosh-Developer/tensor-facewise",
+      "proofLabel": "source code"
     },
     {
       "id": "kmeans-spmv",
@@ -105,9 +105,9 @@
       "size": "21.90x",
       "line": "OpenMP K-means and MPI SpMV on a 760.6 M-nonzero matrix.",
       "bullets": [
-        "K-means: 7.19x on 32 threads, identical centroids.",
-        "Showed dynamic scheduling can lose to serial (0.39x).",
-        "SpMV: 21.90x on 128 processes across six nodes."
+        "K-means: 7.19x on 32 threads, same clusters as serial.",
+        "Showed dynamic scheduling can lose to serial (0.38x).",
+        "SpMV: 21.90x on 128 processes across 4 nodes."
       ],
       "chips": [
         "OpenMP",
@@ -115,9 +115,9 @@
         "SLURM"
       ],
       "when": "DS295 assignment",
-      "cond": "Strong scaling of MPI SpMV on the NLPKKT240 matrix, 128 processes across six nodes.",
-      "proof": "https://github.com/Tathagata-Ghosh-Developer",
-      "proofLabel": "GitHub profile"
+      "cond": "Strong scaling of MPI SpMV on the NLPKKT240 matrix, 128 processes across 4 nodes.",
+      "proof": "https://github.com/Tathagata-Ghosh-Developer/kmeans-spmv",
+      "proofLabel": "source code"
     },
     {
       "id": "dftfe-clap",
@@ -172,8 +172,8 @@
         "transformers"
       ],
       "when": "DS207 course project",
-      "proof": "https://github.com/Tathagata-Ghosh-Developer",
-      "proofLabel": "GitHub profile"
+      "proof": "https://github.com/Tathagata-Ghosh-Developer/llm-posttrain-gsm8k",
+      "proofLabel": "source code"
     },
     {
       "id": "edgeai-imu",
@@ -183,7 +183,7 @@
       "bullets": [
         "MicroPython firmware at a drift-corrected 60 Hz.",
         "12 activities, 26,819 windows, 126 features.",
-        "Chose a 94.48% tree over a 97.35% forest: 134.9 KB."
+        "Chose a 134 KiB, 94.48% tree over a 15 MB forest."
       ],
       "chips": [
         "MicroPython",
@@ -191,8 +191,8 @@
         "Optuna"
       ],
       "when": "CP330 Edge AI",
-      "proof": "https://github.com/Tathagata-Ghosh-Developer",
-      "proofLabel": "GitHub profile"
+      "proof": "https://github.com/Tathagata-Ghosh-Developer/imu-har-edge",
+      "proofLabel": "source code"
     },
     {
       "id": "mlds-segmentation",
@@ -202,15 +202,15 @@
       "bullets": [
         "PCA from scratch: 170 of 3072 components keep 95%.",
         "ResNet50 with an FPN-style head: val F1@0.5 = 0.812.",
-        "ConvNeXt + DeepLabV3+ for 21 classes, Wilcoxon-tested."
+        "ConvNeXt + DeepLabV3+: mIoU 0.604 vs 0.446, p = 7.1e-26."
       ],
       "chips": [
         "PyTorch",
         "timm"
       ],
       "when": "Course project",
-      "proof": "https://github.com/Tathagata-Ghosh-Developer",
-      "proofLabel": "GitHub profile"
+      "proof": "https://github.com/Tathagata-Ghosh-Developer/mlds-seg-stats",
+      "proofLabel": "source code"
     },
     {
       "id": "video2pdf",
@@ -483,8 +483,8 @@
     "Asked for 5 timing runs. I ran 30, plus 5 warm-ups.",
     "Found two errors in the published pseudocode I was implementing.",
     "Built the Durga Puja website, then argued with its invoices.",
-    "Proved OpenMP dynamic scheduling can lose to serial: 0.39x.",
-    "Reimplemented eight rival APSP methods. Reported the two I lost to."
+    "Proved OpenMP dynamic scheduling can lose to serial: 0.38x.",
+    "Reimplemented eight rival APSP methods. Published all 6 losses."
   ],
   "hobbies": [
     {
