@@ -118,6 +118,8 @@ const og = new URL('/og.png', Astro.site).href;
     mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); }
   .cmds button { flex: none; min-height: 2.2rem; padding: 0 0.7rem; border: 1px solid var(--line); border-radius: 6px; background: #0f1519; color: var(--accent); font-size: 0.8rem; white-space: nowrap; }
   .cmds button:hover { border-color: var(--accent); }
+  /* the scrolling row clips anything outside its box, so the focus ring sits just inside the button edge */
+  .cmds button:focus-visible { outline-offset: -3px; }
   @media (pointer: coarse) {
     .cmds { scrollbar-width: none; }
     .cmds::-webkit-scrollbar { display: none; }
