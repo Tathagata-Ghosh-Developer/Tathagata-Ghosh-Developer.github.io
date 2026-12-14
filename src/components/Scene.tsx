@@ -2,7 +2,7 @@
 // terminal's 2D canvas (a CanvasTexture on a slightly curved plane), a keyboard, a chai cup, a bicycle and a
 // window with a moon. Primitives only, Lambert materials, no shadows, no GLTF.
 // One full-screen post shader does barrel distortion, scanlines, vignette, grain and a cheap bloom.
-// The CRT look (barrel curvature, sin() scanlines, flicker) is adapted from ThreeUI "Void Protocol" and its
+// The CRT look (barrel curvature, sin() scanlines, a slow phosphor drift) is adapted from ThreeUI "Void Protocol" and its
 // vignette and grain from "Matrix Field" (Meng To, MIT, https://github.com/MengTo/threeui).
 //
 // Three.js and fiber load by dynamic import only after first paint, the load event and idle (the v1
@@ -152,7 +152,7 @@ function build(THREE: any, term: any) {
         float edge = smoothstep(0.0, 0.012, uv.x) * smoothstep(1.0, 0.988, uv.x) * smoothstep(0.0, 0.012, uv.y) * smoothstep(1.0, 0.988, uv.y);
         vec3 col = t * 1.35 + vec3(0.004, 0.014, 0.008);                   // phosphor glow on a dark tube
         col *= 1.0 - 0.45 * smoothstep(0.25, 0.75, length(c));
-        col *= 0.96 + 0.04 * sin(uTime * 60.0);                              // mains flicker
+        col *= 0.985 + 0.015 * sin(uTime * 2.2);                             // slow phosphor drift (was a 9.5 Hz flicker)
         col *= 1.0 - 0.85 * step(hash(floor(uv * vec2(96.0, 72.0))), uDream * 1.05) * step(0.001, uDream); // the text dissolves into the dream
         gl_FragColor = vec4(col * edge * uDim, 1.0);
       }`,
@@ -310,7 +310,7 @@ function build(THREE: any, term: any) {
         col += b * 0.16;
         col *= 0.94 + 0.06 * sin(gl_FragCoord.y * 3.14159);                // scanlines
         col *= 1.0 - smoothstep(0.45, 0.95, length(c * vec2(1.0, 0.9)) * 1.25); // vignette
-        col *= 1.0 - uFlick * 0.12;
+        col *= 1.0 - uFlick * 0.04;                                          // keypress load dip: felt, not a strobe
         col += (hash(gl_FragCoord.xy + fract(uTime) * 91.0) - 0.5) * 0.006;   // grain
         gl_FragColor = vec4(col, 1.0);
         #include <colorspace_fragment>
