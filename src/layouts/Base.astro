@@ -106,10 +106,26 @@ const og = new URL('/og.png', Astro.site).href;
   .term-links[hidden] { display: none; }
   .track { height: calc(12 * 70vh + 100vh); }
   .dock { position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; height: var(--dock); display: grid; align-content: center; gap: 0.45rem; padding: 0.4rem 0 calc(0.4rem + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
-  .cmds { display: flex; gap: 0.4rem; overflow-x: auto; padding: 0.15rem 16px; scrollbar-width: none; }
-  .cmds::-webkit-scrollbar { display: none; }
+  /* the command strip: one swipeable row whose right edge fades to show there is more (touch, narrow windows);
+     the extra right padding lets the last command scroll clear of the fade */
+  .cmds { display: flex; gap: 0.4rem; overflow-x: auto; padding: 0.15rem 2.5rem 0.15rem 16px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); }
   .cmds button { flex: none; min-height: 2.2rem; padding: 0 0.7rem; border: 1px solid var(--line); border-radius: 6px; background: #0f1519; color: var(--accent); font-size: 0.8rem; white-space: nowrap; }
   .cmds button:hover { border-color: var(--accent); }
+  @media (pointer: coarse) {
+    .cmds { scrollbar-width: none; }
+    .cmds::-webkit-scrollbar { display: none; }
+  }
+  /* a mouse cannot swipe: show a thin scrollbar in narrow windows, and wrap to two balanced rows once both fit */
+  @media (pointer: fine) {
+    .cmds { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  }
+  @media (pointer: fine) and (min-width: 56rem) {
+    :root { --dock: 8.25rem; }
+    .cmds { flex-wrap: wrap; justify-content: center; overflow: visible; width: 100%; max-width: 52rem; margin-inline: auto; padding: 0.15rem 16px;
+      -webkit-mask-image: none; mask-image: none; }
+  }
   .dock nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem 1.2rem; font-size: 0.8rem; padding: 0 16px; }
   .dock nav a, .dock nav button { min-height: 1.6rem; color: var(--muted); }
   .dock nav a:hover, .dock nav button:hover, .dock nav button[aria-pressed="true"] { color: var(--accent); }
