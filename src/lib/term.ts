@@ -48,6 +48,9 @@ function fit() {
   else {
     const r = canvas.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
     W = Math.max(1, Math.round(r.width * d)); H = Math.max(1, Math.round(r.height * d));
+    // Short screens (a phone held sideways): drop rows rather than shrink the glyphs below 11 CSS px.
+    const fitRows = Math.floor((H - 24) / (11 * d * 1.25));
+    if (fitRows < rows) rows = Math.max(12, fitRows);
   }
   if (canvas.width !== W) canvas.width = W;
   if (canvas.height !== H) canvas.height = H;

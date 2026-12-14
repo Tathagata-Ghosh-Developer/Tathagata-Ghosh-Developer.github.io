@@ -56,6 +56,7 @@ const og = new URL('/og.png', Astro.site).href;
   a:hover { color: var(--text); }
   button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--accent); color: var(--ink); }
   h1, h2, h3 { line-height: 1.2; margin: 0; font-size: inherit; }
   p { margin: 0; }
   ul, ol { margin: 0; padding: 0; list-style: none; }
@@ -79,6 +80,10 @@ const og = new URL('/og.png', Astro.site).href;
   .plain h2::before { content: "$ "; color: var(--muted); }
   .plain h3 { font-weight: 700; }
   .plain .muted, .plain small { color: var(--muted); }
+  /* reading measure: single-column transcript lines stop at 75 characters; the card grids keep their own columns */
+  .plain section > :not(.grid) { max-width: 75ch; }
+  .plain p, .plain li { text-wrap: pretty; }
+  .plain h1, .plain h3 { text-wrap: balance; }
   .plain .n { color: var(--accent); font-weight: 700; }
   .grid { display: grid; gap: 1rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
   .grid > li { display: grid; gap: 0.2rem; align-content: start; }
